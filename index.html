@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Revolution Study Circle</title>
+<meta name="claude:search" content="Coaching class management tool for attendance and monthly fees. Add students, mark daily attendance, record fees received by Rakesh Sir, Ragho Sir, Raj Sir or Kumar Sir, confirm them with an RSC PIN, and see reminders for pending fees after the 20th. Elegant ivory, emerald and gold look, like a premium school register.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#f7f4ec;--card:#fffdf8;--ink:#14201c;--mute:#667168;--line:#e4ddc9;--hd:#0f3d33;--hdt:#f4efe0;--btn:#0f3d33;--btnt:#f4efe0;--gold:#b8892f;--goldbg:#f3e7c7;--red:#a3322a;--redbg:#f8e3df;--ok:#1d6b4f;--okbg:#dcefe4;--sh:0 1px 2px rgba(20,32,28,.06),0 8px 24px rgba(20,32,28,.07);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1512;--card:#13211c;--ink:#f0ebdc;--mute:#97a69d;--line:#24372f;--hd:#0a1f19;--hdt:#f0ebdc;--btn:#d6b25e;--btnt:#13211c;--gold:#d6b25e;--goldbg:#3a3120;--red:#ff8f84;--redbg:#3a1f1c;--ok:#6fd3a5;--okbg:#17382c;--sh:0 8px 24px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1512;--card:#13211c;--ink:#f0ebdc;--mute:#97a69d;--line:#24372f;--hd:#0a1f19;--hdt:#f0ebdc;--btn:#d6b25e;--btnt:#13211c;--gold:#d6b25e;--goldbg:#3a3120;--red:#ff8f84;--redbg:#3a1f1c;--ok:#6fd3a5;--okbg:#17382c;--sh:0 8px 24px rgba(0,0,0,.4);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 "Manrope","Segoe UI",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);z-index:10}
+header{background:var(--hd);color:var(--hdt);padding:22px 18px 0;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;border-bottom:1px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:14px;max-width:860px;margin:0 auto}
+.mono{width:46px;height:46px;border:1.5px solid var(--gold);border-radius:4px;display:grid;place-items:center;font:700 1.6rem "Fraunces",serif;color:var(--gold);flex:none}
+h1{margin:0;font:700 1.55rem/1.1 "Fraunces",Georgia,serif;letter-spacing:.2px}
+.brand p{margin:3px 0 0;font-size:.85rem;opacity:.7}
+nav{display:flex;gap:22px;overflow-x:auto;max-width:860px;margin:14px auto 0}
+nav button{border:0;background:none;color:inherit;font:600 .95rem "Manrope",sans-serif;padding:8px 0 11px;border-bottom:2px solid transparent;opacity:.65;cursor:pointer;white-space:nowrap}
+nav button.on{opacity:1;border-color:var(--gold);color:var(--gold)}
+main{max-width:860px;margin:0 auto;padding:22px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:var(--sh)}
+h2{margin:0 0 12px;font:700 1.2rem "Fraunces",Georgia,serif}
+.alert{background:var(--goldbg);border:1px solid var(--gold);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.alert.hot{background:var(--redbg);border-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:16px}
+.grid .card{margin:0;border-top:2px solid var(--gold)}
+.stat b{display:block;font:700 2.2rem/1.1 "Fraunces",serif}
+.stat span{color:var(--mute);font-size:.86rem}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1px solid var(--btn);border-radius:8px;padding:9px 16px;background:var(--btn);color:var(--btnt);font:600 .92rem "Manrope",sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.del{background:transparent;color:var(--red);border-color:var(--line);padding:6px 12px}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,nav button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.item{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:13px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.item small{color:var(--mute);display:block;font-size:.84rem}
+.pa{display:flex;gap:6px}
+.pa button{padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 .9rem "Manrope",sans-serif;cursor:pointer}
+.pa button.p.on{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+.pa button.a.on{background:var(--red);color:var(--bg);border-color:var(--red)}
+.tag{padding:3px 11px;border-radius:99px;font-size:.8rem;font-weight:700}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.no{background:var(--redbg);color:var(--red)}.tag.wait{background:var(--goldbg);color:var(--gold)}
+.empty{color:var(--mute);padding:6px 0}
+.hide{display:none}
+:root{--bg:#f2f8ff;--card:#ffffff;--ink:#1f2a44;--mute:#62708f;--line:#dbe6f7;--hd:#3b6df0;--hdt:#ffffff;--btn:#3b6df0;--btnt:#ffffff;--gold:#ffb703;--goldbg:#fff4cc;--red:#e5484d;--redbg:#ffe5e5;--ok:#12a36b;--okbg:#d9f7e8;--sh:0 4px 0 rgba(59,109,240,.10),0 12px 26px rgba(59,109,240,.10)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11172b;--card:#1a2340;--ink:#eef2ff;--mute:#9aa8d0;--line:#2a3560;--hd:#2a4bb8;--hdt:#ffffff;--btn:#7c9cff;--btnt:#0f1630;--gold:#ffc83d;--goldbg:#3d3513;--red:#ff8085;--redbg:#40202a;--ok:#5be0a8;--okbg:#173a31;--sh:0 8px 24px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#11172b;--card:#1a2340;--ink:#eef2ff;--mute:#9aa8d0;--line:#2a3560;--hd:#2a4bb8;--hdt:#ffffff;--btn:#7c9cff;--btnt:#0f1630;--gold:#ffc83d;--goldbg:#3d3513;--red:#ff8085;--redbg:#40202a;--ok:#5be0a8;--okbg:#173a31;--sh:0 8px 24px rgba(0,0,0,.4)}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;font-size:16px}
+h1,h2,.stat b,.mono{font-family:"Baloo 2","Nunito",sans-serif}
+header{border-bottom:0;border-radius:0 0 26px 26px;padding-bottom:0}
+.mono{width:48px;height:48px;border:0;border-radius:50%;background:var(--gold);color:#1f2a44;font-weight:800}
+nav{gap:8px;padding-bottom:16px}
+nav button{border:0;border-radius:99px;background:rgba(255,255,255,.18);padding:8px 16px;opacity:1;color:#fff}
+nav button.on{background:var(--gold);color:#1f2a44;border:0}
+.card{border-radius:20px}
+.grid .card{border-top:6px solid var(--btn)}
+.grid .card:nth-child(2){border-top-color:var(--ok)}
+.grid .card:nth-child(3){border-top-color:var(--gold)}
+.grid .card:nth-child(4){border-top-color:var(--red)}
+.btn{border-radius:99px;padding:10px 18px;font-family:"Nunito",sans-serif;font-weight:700}
+.pa button{border-radius:99px;font-family:"Nunito",sans-serif;font-weight:700}
+input,select,textarea{border-radius:12px;border:2px solid var(--line);background:var(--card)}
+.alert{border-radius:20px}
+header{background:radial-gradient(circle at 92% -10%,rgba(255,255,255,.25),transparent 42%),radial-gradient(circle at 0% 120%,rgba(255,183,3,.30),transparent 45%),var(--hd)}
+.mono{box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.brand p{opacity:.85}
+nav button i{font-style:normal;margin-right:6px}
+main{padding-top:24px}
+h2{font-size:1.3rem}
+.grid .card{position:relative;overflow:hidden}
+.grid .card::after{content:"🎓";position:absolute;right:14px;top:12px;font-size:1.7rem}
+.grid .card:nth-child(2)::after{content:"✅"}
+.grid .card:nth-child(3)::after{content:"💰"}
+.grid .card:nth-child(4)::after{content:"⏳"}
+.stat b{font-size:2.4rem}
+.av{float:left;width:44px;height:44px;border-radius:50%;margin-right:12px;display:grid;place-items:center;color:#fff;font:800 1.15rem "Baloo 2",sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.item{padding:14px 0;min-height:70px}
+.tag{font-size:.78rem}
+.btn.alt:hover{background:var(--goldbg)}
+@media (max-width:640px){
+header{padding-bottom:18px}
+main{padding-bottom:110px}
+nav{position:fixed;left:0;right:0;bottom:0;margin:0;max-width:none;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(31,42,68,.12);justify-content:space-around;gap:2px;z-index:20}
+nav button{flex:1;background:none;color:var(--mute);border-radius:14px;padding:6px 2px;font-size:.68rem;font-weight:700;line-height:1.2}
+nav button i{display:block;margin:0 0 2px;font-size:1.35rem}
+nav button.on{background:var(--goldbg);color:var(--ink)}
+}
+.pg .card:nth-child(1){border-top-color:var(--ok)}
+.pg .card:nth-child(1)::after{content:"💰"}
+.pg .card:nth-child(2){border-top-color:var(--red)}
+.pg .card:nth-child(2)::after{content:"⏳"}
+.pg .card:nth-child(3){border-top-color:var(--btn)}
+.pg .card:nth-child(3)::after{content:"✅"}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><div class="mono">R</div><div><h1>Revolution Study Circle</h1><p>Attendance and fee register</p></div></div>
+<nav id="nav"></nav>
+</header>
+<main id="app"></main>
+<script>
+var T=['Rakesh Sir','Ragho Sir','Raj Sir','Kumar Sir'];
+var D={students:[],att:{},pay:[]},tab='home',AD=ymd(new Date()),FM=ymd(new Date()).slice(0,7),PC=null,CF=null,CE='';
+try{var s0=localStorage.getItem('rsc');if(s0)D=JSON.parse(s0)}catch(e){}
+function save(){try{localStorage.setItem('rsc',JSON.stringify(D))}catch(e){}}
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(id){return document.getElementById(id)}
+function paid(sid,m){return D.pay.find(function(p){return p.sid===sid&&p.m===m})}
+function pending(m){return D.students.filter(function(s){return !paid(s.id,m)})}
+function av(s){var h=0;for(var i=0;i<s.name.length;i++)h=(h*31+s.name.charCodeAt(i))%360;return '<span class="av" style="background:hsl('+h+' 65% 46%)">'+esc(s.name.trim().charAt(0).toUpperCase())+'</span>'}
+function sum(a){return a.reduce(function(x,p){return x+p.amt},0)}
+var tabs=[['home','Home','🏠'],['students','Students','🎓'],['att','Attendance','✅'],['fees','Fees','💰'],['rec','Records','📒'],['out','Log out','🚪']];
+function go(t){if(t==='out'){logout();return}tab=t;render()}
+function render(){fixD();if(!IN){$('nav').innerHTML='';$('app').innerHTML=loginView();return}
+ $('nav').innerHTML=tabs.map(function(t){return '<button class="'+(t[0]===tab?'on':'')+'" onclick="go(\''+t[0]+'\')"><i>'+t[2]+'</i>'+t[1]+'</button>'}).join('');
+ $('app').innerHTML=({home:home,students:students,att:att,fees:fees,rec:rec})[tab]();
+}
+function home(){
+ var now=new Date(),day=now.getDate(),m=ymd(now).slice(0,7),pend=pending(m),h='<h2 style="font-size:1.5rem;margin:0 0 14px">'+(now.getHours()<12?'Good morning':now.getHours()<17?'Good afternoon':'Good evening')+'! Here is today at a glance.</h2>';
+ if(D.students.length&&pend.length){
+  if(day>=20)h+='<div class="alert hot"><b>'+(day===20?'Today is the 20th. Fee reminder.':'The 20th has passed.')+'</b> '+pend.length+' student'+(pend.length>1?'s have':' has')+' pending fees this month: '+pend.map(function(s){return esc(s.name)}).join(', ')+'.<br><button class="btn" style="margin-top:10px" onclick="FM=\''+m+'\';go(\'fees\')">Open fees</button></div>';
+  else h+='<div class="alert">'+pend.length+' student'+(pend.length>1?'s have':' has')+' not paid yet. Reminders appear from the 20th.</div>';
+ }
+ var uc=D.pay.filter(function(p){return p.ok===false}).length;
+ if(uc)h+='<div class="alert">'+uc+' fee payment'+(uc>1?'s are':' is')+' waiting for RSC confirmation. Open the Fees page and tap Confirm by RSC.</div>';
+ var td=D.att[ymd(now)]||{},pr=Object.keys(td).filter(function(k){return td[k]==='P'}).length;
+ var mp=D.pay.filter(function(p){return p.m===m&&p.ok!==false});
+ h+='<div class="grid"><div class="card stat"><b>'+D.students.length+'</b><span>Students</span></div><div class="card stat"><b>'+pr+'</b><span>Present today</span></div><div class="card stat"><b>₹'+sum(mp)+'</b><span>Collected this month</span></div><div class="card stat"><b>'+pend.length+'</b><span>Fees pending</span></div></div>';
+ h+='<div class="card"><h2>Collected this month, by teacher</h2>'+T.map(function(t){return '<div class="item"><span>'+t+'</span><b>₹'+sum(mp.filter(function(p){return p.t===t}))+'</b></div>'}).join('')+'</div>';
+ h+='<div class="card"><h2>Backup</h2><p class="empty">Data is saved in this browser only. Take a backup before changing phone or browser.</p><div class="row"><button class="btn alt" onclick="exp()">Show backup</button><button class="btn alt" onclick="imp()">Restore backup</button></div><textarea id="bk" class="hide" rows="4" style="width:100%;margin-top:10px" placeholder="Paste backup text here, then tap Restore backup"></textarea></div>';h+=resetCard();
+ return h;
+}
+function students(){
+ var h='<div class="card"><h2>Batches</h2><div class="row" style="margin-bottom:12px">'+D.batches.map(function(b){var n=D.students.filter(function(s){return s.b===b.id}).length;return '<div class="item" style="width:100%"><div><b>'+esc(b.name)+'</b><small>'+n+' student'+(n===1?'':'s')+'</small></div>'+(RB===b.id?'<div class="row"><small>Students move to '+bname(otherB(b.id))+'.</small><button class="btn del" onclick="rmB(\''+b.id+'\')">Yes, remove</button><button class="btn alt" onclick="RB=null;render()">No</button></div>':(D.batches.length>1?'<button class="btn del" onclick="RB=\''+b.id+'\';render()">Remove</button>':'<small>Keep at least one batch</small>'))+'</div>'}).join('')+'</div><div class="row"><input id="nb" placeholder="New batch name" size="18"><button class="btn" onclick="addB(\'nb\')">Add batch</button></div></div><div class="card"><h2>Add a student</h2><div class="row"><input id="sn" placeholder="Name"><input id="sc" placeholder="Class" size="8"><input id="sp" placeholder="Phone (10 digits)" inputmode="numeric" size="14"><input id="sf" placeholder="Monthly fee ₹" inputmode="numeric" size="12"><select id="sb">'+bopts(AB)+'</select><button class="btn" onclick="addS()">Add student</button></div></div>';
+ h+='<div class="card"><h2>All students ('+D.students.length+')</h2>'+(D.students.length?D.students.map(function(s){return '<div class="item"><div>'+av(s)+esc(s.name)+'<small>Class '+esc(s.cls||'-')+' | '+esc(s.phone||'no phone')+' | ₹'+s.fee+' per month | '+bname(s.b)+'</small></div><div class="row"><select onchange="mv('+s.id+',this.value)">'+bopts(s.b)+'</select><button class="btn del" onclick="delS('+s.id+')">Remove</button></div></div>'}).join(''):'<div class="empty">No students yet. Add the first one above.</div>')+'</div>';
+ return h;
+}
+function addS(){var n=$('sn').value.trim();if(!n){$('sn').focus();return}
+ D.students.push({id:Date.now(),name:n,cls:$('sc').value.trim(),phone:$('sp').value.replace(/\D/g,''),fee:+$('sf').value||0,b:$('sb').value});save();render()}
+function delS(id){var b=event.target;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Sure?';return}
+ D.students=D.students.filter(function(s){return s.id!==id});save();render()}
+var AB=null,NB=0;
+function fixD(){if(!D.batches||!D.batches.length)D.batches=[{id:'b1',name:'Batch 1'},{id:'b2',name:'Batch 2'}];D.students.forEach(function(s){if(!s.b||!D.batches.some(function(b){return b.id===s.b}))s.b=D.batches[0].id})}
+function bname(id){var b=D.batches.find(function(x){return x.id===id});return b?esc(b.name):'-'}
+function bopts(sel){return D.batches.map(function(b){return '<option value="'+b.id+'"'+(b.id===sel?' selected':'')+'>'+esc(b.name)+'</option>'}).join('')}
+function mv(id,b){D.students.find(function(s){return s.id===id}).b=b;save();render()}
+function addB(id){var n=$(id).value.trim();if(!n){$(id).focus();return}var b={id:'b'+Date.now(),name:n};D.batches.push(b);AB=b.id;NB=0;save();render()}
+var RB=null;
+function otherB(id){return D.batches.find(function(b){return b.id!==id}).id}
+function rmB(id){if(D.batches.length<2)return;var to=otherB(id);D.students.forEach(function(s){if(s.b===id)s.b=to});D.batches=D.batches.filter(function(b){return b.id!==id});if(AB===id)AB=to;RB=null;save();render()}
+function markAll(){D.att[AD]=D.att[AD]||{};D.students.forEach(function(s){if(s.b===AB)D.att[AD][s.id]='P'});save();render()}
+function att(){
+ if(!AB||!D.batches.some(function(b){return b.id===AB}))AB=D.batches[0].id;
+ var st=D.students.filter(function(s){return s.b===AB}),day=D.att[AD]||{},p=0,a=0;
+ st.forEach(function(s){if(day[s.id]==='P')p++;else if(day[s.id]==='A')a++});
+ var h='<div class="card"><div class="row" style="margin-bottom:12px">'+D.batches.map(function(b){return '<button class="btn '+(b.id===AB?'':'alt')+'" onclick="AB=\''+b.id+'\';render()">'+esc(b.name)+' ('+D.students.filter(function(s){return s.b===b.id}).length+')</button>'}).join('')+'<button class="btn alt" onclick="NB=!NB;render()">+ Add batch</button></div>'+(NB?'<div class="row" style="margin-bottom:12px"><input id="nbn" placeholder="New batch name" size="18"><button class="btn" onclick="addB(\'nbn\')">Save batch</button></div>':'')+'<div class="row"><b>Date</b><input type="date" value="'+AD+'" onchange="AD=this.value;render()"><span class="tag ok">Present '+p+'</span><span class="tag no">Absent '+a+'</span><button class="btn alt" onclick="markAll()">Mark all present</button></div></div><div class="card"><h2>'+bname(AB)+'</h2>';
+ h+=st.length?st.map(function(s){var v=day[s.id];return '<div class="item"><div>'+av(s)+esc(s.name)+'<small>Class '+esc(s.cls||'-')+'</small></div><div class="pa"><button class="p '+(v==='P'?'on':'')+'" onclick="mark('+s.id+',\'P\')">Present</button><button class="a '+(v==='A'?'on':'')+'" onclick="mark('+s.id+',\'A\')">Absent</button></div></div>'}).join(''):'<div class="empty">No students in this batch yet. Add them on the Students page.</div>';
+ return h+'</div>';
+}
+function attOld(){
+ var day=D.att[AD]||{},p=0,a=0;Object.keys(day).forEach(function(k){day[k]==='P'?p++:a++});
+ var h='<div class="card"><div class="row"><b>Date</b><input type="date" value="'+AD+'" onchange="AD=this.value;render()"><span class="tag ok">Present '+p+'</span><span class="tag no">Absent '+a+'</span></div></div><div class="card">';
+ h+=D.students.length?D.students.map(function(s){var v=day[s.id];return '<div class="item"><div>'+av(s)+esc(s.name)+'<small>Class '+esc(s.cls||'-')+'</small></div><div class="pa"><button class="p '+(v==='P'?'on':'')+'" onclick="mark('+s.id+',\'P\')">Present</button><button class="a '+(v==='A'?'on':'')+'" onclick="mark('+s.id+',\'A\')">Absent</button></div></div>'}).join(''):'<div class="empty">Add students first on the Students page.</div>';
+ return h+'</div>';
+}
+function mark(id,v){D.att[AD]=D.att[AD]||{};D.att[AD][id]=v;save();render()}
+function fees(){
+ var h='<div class="card"><div class="row"><b>Month</b><input type="month" value="'+FM+'" onchange="FM=this.value;render()"></div></div><div class="card">';
+ h+=D.students.length?D.students.map(function(s){
+  var p=paid(s.id,FM);
+  if(p){var un=p.ok===false;
+   return '<div class="item"><div>'+av(s)+esc(s.name)+'<small>₹'+p.amt+' | received by '+esc(p.t)+' | '+p.d+(un?'':' | confirmed by RSC')+'</small></div><div class="row">'+(un?(CF===s.id?'<input type="password" id="pin" placeholder="'+(D.pin?'RSC PIN':'Create RSC PIN')+'" size="12"><button class="btn" onclick="conf('+s.id+')">Confirm by RSC</button><button class="btn alt" onclick="CF=null;CE=\'\';render()">Back</button><small style="color:var(--red)">'+CE+'</small>':'<span class="tag wait">Awaiting RSC</span><button class="btn" onclick="CF='+s.id+';CE=\'\';render()">Confirm by RSC</button>'):'<span class="tag ok">Paid | RSC confirmed</span>')+(un?'<button class="btn del" onclick="undo('+s.id+')">Undo</button>':'')+'</div></div>'}
+  var msg=encodeURIComponent('Hello, this is Revolution Study Circle. The fee of Rs '+s.fee+' for '+s.name+' ('+FM+') is pending. Please pay at your earliest.');
+  return '<div class="item"><div>'+av(s)+esc(s.name)+' <span class="tag no">Pending</span><small>Fee ₹'+s.fee+'</small></div><div class="row">'+(PC&&PC.id===s.id?'<b>₹'+s.fee+' | received by '+T[PC.i]+'?</b><button class="btn" onclick="pay('+s.id+','+PC.i+')">Yes, record it</button><button class="btn alt" onclick="PC=null;render()">No</button>':'<small>Received by</small>'+T.map(function(t,i){return '<button class="btn alt" onclick="ask('+s.id+','+i+')">'+t+'</button>'}).join(''))+(s.phone?'<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/91'+s.phone.slice(-10)+'?text='+msg+'">WhatsApp reminder</a>':'')+'</div></div>';
+ }).join(''):'<div class="empty">Add students first on the Students page.</div>';
+ return h+'</div>';
+}
+function ask(id,i){PC={id:id,i:i};render()}
+function pay(id,i){PC=null;var s=D.students.find(function(x){return x.id===id});D.pay.push({sid:id,n:s.name,m:FM,amt:s.fee,t:T[i],ok:false,d:ymd(new Date())});save();render()}
+function conf(id){var v=$('pin').value;if(v.length<4){CE='PIN needs at least 4 characters';render();return}
+ if(!D.pin){D.pin=v}else if(D.pin!==v){CE='Wrong PIN';render();return}
+ var p=paid(id,FM);if(p){p.ok=true;p.cd=ymd(new Date())}CF=null;CE='';save();render()}
+function undo(id){D.pay=D.pay.filter(function(p){return !(p.sid===id&&p.m===FM)});save();render()}
+var RV='stu',RSID=null;
+function monthName(m){return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m.slice(5)-1]+' '+m.slice(0,4)}
+function months(s){var b=new Date(),ms={};for(var d=new Date(new Date(s.id).getFullYear(),new Date(s.id).getMonth(),1);d<=b;d.setMonth(d.getMonth()+1))ms[ymd(d).slice(0,7)]=1;D.pay.forEach(function(p){if(p.sid===s.id)ms[p.m]=1});return Object.keys(ms).sort().reverse()}
+function prof(s){
+ var ms=months(s),ps=D.pay.filter(function(p){return p.sid===s.id&&p.ok!==false}),days=0,pr=0;
+ Object.keys(D.att).forEach(function(d){var v=D.att[d][s.id];if(v){days++;if(v==='P')pr++}});
+ var due=ms.filter(function(m){return !paid(s.id,m)}).length;
+ return '<button class="btn alt" style="margin-bottom:14px" onclick="RSID=null;render()">Back to all students</button><div class="card"><div>'+av(s)+'<b style="font-size:1.25rem">'+esc(s.name)+'</b><small style="display:block;color:var(--mute)">Class '+esc(s.cls||'-')+' | '+esc(s.phone||'no phone')+' | ₹'+s.fee+' per month</small></div></div><div class="grid pg"><div class="card stat"><b>₹'+sum(ps)+'</b><span>Total paid (confirmed)</span></div><div class="card stat"><b>'+due+'</b><span>Months pending</span></div><div class="card stat"><b>'+(days?Math.round(pr*100/days)+'%':'-')+'</b><span>Attendance ('+pr+' of '+days+' days)</span></div></div><div class="card"><h2>Fee history</h2>'+ms.map(function(m){var p=paid(s.id,m);return '<div class="item"><div><b>'+monthName(m)+'</b><small>'+(p?'₹'+p.amt+' | received by '+esc(p.t)+' | '+p.d:'No payment recorded')+'</small></div>'+(p?(p.ok===false?'<span class="tag wait">Awaiting RSC</span>':'<span class="tag ok">Paid | RSC confirmed</span>'):'<span class="tag no">Pending</span>')+'</div>'}).join('')+'</div>';
+}
+function rec(){
+ var tg='<div class="row" style="margin-bottom:14px"><button class="btn '+(RV==='stu'?'':'alt')+'" onclick="RV=\'stu\';RSID=null;render()">By student</button><button class="btn '+(RV==='mon'?'':'alt')+'" onclick="RV=\'mon\';render()">By month</button></div>';
+ if(RV==='mon')return tg+recMonth();
+ var s0=RSID&&D.students.find(function(x){return x.id===RSID});
+ if(s0)return prof(s0);
+ return tg+'<div class="card"><h2>Student records</h2>'+(D.students.length?D.students.map(function(s){var due=months(s).filter(function(m){return !paid(s.id,m)}).length;return '<div class="item" style="cursor:pointer" onclick="RSID='+s.id+';render()"><div>'+av(s)+esc(s.name)+'<small>Class '+esc(s.cls||'-')+' | tap to see fee history</small></div><span class="tag '+(due?'no':'ok')+'">'+(due?due+' month'+(due>1?'s':'')+' pending':'All paid')+'</span></div>'}).join(''):'<div class="empty">No students yet.</div>')+'</div>';
+}
+function recMonth(){
+ var ms={};D.pay.forEach(function(p){ms[p.m]=1});ms[ymd(new Date()).slice(0,7)]=1;
+ return Object.keys(ms).sort().reverse().map(function(m){
+  var ps=D.pay.filter(function(p){return p.m===m}),ok=ps.filter(function(p){return p.ok!==false}),pd=pending(m);
+  return '<div class="card"><h2>'+m+' | ₹'+sum(ok)+' collected</h2><div class="row" style="margin-bottom:8px">'+T.map(function(t){return '<span class="tag ok">'+t+' ₹'+sum(ok.filter(function(p){return p.t===t}))+'</span>'}).join('')+'</div>'+ps.map(function(p){return '<div class="item"><div>'+esc(p.n||'-')+'<small>'+p.d+'</small></div><div>₹'+p.amt+' <small style="display:inline">'+esc(p.t)+(p.ok===false?' | awaiting RSC':' | confirmed by RSC')+'</small></div></div>'}).join('')+(pd.length?'<div class="item"><div><span class="tag no">Pending ('+pd.length+')</span><small>'+pd.map(function(s){return esc(s.name)}).join(', ')+'</small></div></div>':'')+'</div>'}).join('');
+}
+var IN=false,LE='';try{IN=sessionStorage.getItem('rsc_in')==='1'}catch(e){}
+function hsh(t){try{return crypto.subtle.digest('SHA-256',new TextEncoder().encode('rsc:'+t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}catch(e){return Promise.resolve('p:'+t)}}
+function loginView(){var f=!D.lock,k=' onkeydown="if(event.key===\'Enter\')login()"';return '<div class="card" style="max-width:420px;margin:30px auto;text-align:center"><div class="mono" style="margin:0 auto 12px;display:grid;place-items:center;font-size:1.6rem">R</div><h2>'+(f?'Welcome! Create your password':'Welcome back')+'</h2><p class="empty">'+(f?'This password protects your register. Choose one you will remember (at least 6 characters).':'Enter your password to open the register.')+'</p><div class="row" style="flex-direction:column;align-items:stretch"><input type="password" id="lp" placeholder="Password"'+k+'>'+(f?'<input type="password" id="lp2" placeholder="Repeat password"'+k+'>':'')+'<button class="btn" onclick="login()">'+(f?'Create password':'Log in')+'</button><small style="color:var(--red)">'+LE+'</small></div></div>'}
+function login(){var v=$('lp').value;if(!D.lock){if(v.length<6){LE='Use at least 6 characters';render();return}if(v!==$('lp2').value){LE='Passwords do not match';render();return}hsh(v).then(function(h){D.lock=h;save();opened()});return}hsh(v).then(function(h){if(h===D.lock)opened();else{LE='Wrong password';render()}})}
+function opened(){IN=true;LE='';try{sessionStorage.setItem('rsc_in','1')}catch(e){}tab='home';render()}
+function logout(){IN=false;try{sessionStorage.removeItem('rsc_in')}catch(e){}render()}
+var RS=0,RE='';
+function resetCard(){return '<div class="card" style="border-color:var(--red)"><h2>Reset</h2>'+(RS?'<p class="empty">This permanently deletes all students, attendance and fee records. Your login password and RSC PIN stay the same. Take a backup first if you may need this data.</p><div class="row"><input type="password" id="rp" placeholder="Login password"><button class="btn" style="background:var(--red);border-color:var(--red);color:var(--card)" onclick="doReset()">Yes, delete everything</button><button class="btn alt" onclick="RS=0;RE=\'\';render()">Cancel</button><small style="color:var(--red)">'+RE+'</small></div>':'<p class="empty">Start fresh by clearing all students, attendance and fee records.</p><button class="btn del" onclick="RS=1;render()">Reset all data</button>')+'</div>'}
+function doReset(){hsh($('rp').value).then(function(h){if(h!==D.lock){RE='Wrong password';render();return}D={students:[],att:{},pay:[],lock:D.lock,pin:D.pin};RS=0;RE='';save();render()})}
+function exp(){$('bk').value=JSON.stringify(D);$('bk').classList.remove('hide');$('bk').select()}
+function imp(){var b=$('bk');if(b.classList.contains('hide')){b.classList.remove('hide');return}try{D=JSON.parse(b.value);save();render()}catch(e){b.placeholder='That backup text is not valid'}}
+render();
+</script>
+</body>
+</html>
